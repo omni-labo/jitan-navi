@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家電の電気代計算｜消費電力と使用時間から月額・年額の目安｜時短家電ナビ</title>
+<meta name="description" content="消費電力（W）と1日に使う時間、電気の単価を入れるだけで、家電の電気代の1日・1か月・1年の目安を計算できる無料ツール。単価は目安単価31円/kWhを入力例として変更できます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://omni-labo.github.io/jitan-navi/denkidai-keisan.html">
+<meta property="og:title" content="家電の電気代計算｜消費電力と使用時間から月額・年額の目安｜時短家電ナビ">
+<meta property="og:description" content="消費電力（W）と1日に使う時間、電気の単価を入れるだけで、家電の電気代の1日・1か月・1年の目安を計算できる無料ツール。単価は目安単価31円/kWhを入力例として変更できます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omni-labo.github.io/jitan-navi/denkidai-keisan.html">
+<meta property="og:site_name" content="時短家電ナビ">
+<meta name="twitter:card" content="summary">
+<style>
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;margin:1.5rem 0}
+.calc label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+.calc input{width:100%;padding:.65rem .8rem;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.calc .hint{font-size:.85rem;color:var(--ink-soft);margin-top:.25rem}
+.calc-result{background:var(--paper-deep);border-radius:10px;padding:1.1rem;margin-top:1.3rem;line-height:2}
+.calc-result strong{font-size:1.25rem;color:var(--accent-deep)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head"><div class="site-head-in">
+<a href="index.html" class="logo">時短家電<span class="accent">ナビ</span><small>JITAN KADEN NAVI</small></a>
+<nav class="site-nav"><a href="index.html#articles">記事一覧</a><a href="index.html#categories">カテゴリ</a><a href="privacy.html">運営者情報</a></nav>
+</div></header>
+<main class="wrap-narrow">
+<nav class="crumbs"><a href="index.html">トップ</a><span class="sep">›</span><span>計算ツール</span><span class="sep">›</span><span>家電の電気代計算｜消費電力と使用時間から月額・年額の目安</span></nav>
+<span class="kicker">計算ツール</span>
+<h1 class="article-title">家電の電気代計算｜消費電力と使用時間から月額・年額の目安</h1>
+<p class="lede">結論は、電気代＝消費電力÷1,000×時間×単価です。数字を入れると、1日・1か月・1年の目安がその場で出ます。</p>
+<div class="byline"><span class="who">時短家電ラボ編集部</span><span>公開：2026年12月17日</span></div>
+<p class="pr-note">※この記事にはアフィリエイト広告（PR）が含まれます。計算はブラウザ内だけで行い、入力内容を送信・保存しません。</p>
+<div class="prose">
+
+<section><h2><span class="no">01</span>消費電力と使う時間を入れる</h2>
+<p>家電の消費電力（W）と1日に使う時間、電気の単価を入れると、1日・1か月（30日）・1年（365日）の電気代の目安を計算します。消費電力は本体のシールや取扱説明書の表示を見てください。</p>
+<div class="calc">
+<label for="watt">消費電力（W）</label><input id="watt" type="number" min="0" step="10" value="1000">
+<label for="hours">1日に使う時間（時間）</label><input id="hours" type="number" min="0" step="0.5" value="2">
+<p class="hint">30分なら0.5、10分なら約0.17と入れてください。</p>
+<label for="days">1か月に使う日数（日）</label><input id="days" type="number" min="0" max="31" step="1" value="30">
+<label for="price">電気の単価（円/kWh）</label><input id="price" type="number" min="0" step="0.5" value="31">
+<p class="hint">入力例：31円/kWh（税込）は、全国家庭電気製品公正取引協議会がカタログ表示用に定めた目安単価（令和4年7月22日改定）です。実際の単価は電力会社・料金プラン・使用量で変わるため、明細の単価が分かれば入れ替えてください。</p>
+<div class="calc-result" id="result" aria-live="polite"></div>
+</div></section>
+<section><h2><span class="no">02</span>計算のしかたと注意</h2>
+<p>電気代＝消費電力（W）÷1,000×使った時間（時間）×単価（円/kWh）で計算しています。エアコンや冷蔵庫のように運転の強さが自動で変わる家電は、表示の消費電力どおりに動き続けるわけではないため、この計算は目安です。そうした家電は、カタログの年間消費電力量（kWh/年）×単価で年額を出す方が実態に近くなります。基本料金や燃料費調整額、再生可能エネルギー発電促進賦課金は含まれていません。</p>
+<p>出典：目安単価31円/kWh（税込）は全国家庭電気製品公正取引協議会「よくある質問」の電力料金目安単価（令和4年7月22日改定）で、資源エネルギー庁の省エネポータルサイトでも金額換算係数として使われています。</p>
+</section>
+<script>
+(function(){
+ var ids=['watt','hours','days','price'];
+ function num(id){return parseFloat(document.getElementById(id).value)||0;}
+ function yen(v){return Math.round(v).toLocaleString('ja-JP');}
+ function calc(){
+  var kwhDay=num('watt')/1000*num('hours');
+  var day=kwhDay*num('price');
+  var month=day*num('days');
+  var year=day*365*(num('days')/30>1?1:num('days')/30);
+  document.getElementById('result').innerHTML=
+   '1日の電力量：<strong>約 '+kwhDay.toFixed(2)+' kWh</strong><br>'+
+   '1日の電気代：<strong>約 '+yen(day)+' 円</strong><br>'+
+   '1か月の電気代：<strong>約 '+yen(month)+' 円</strong>（月'+num('days')+'日使用）<br>'+
+   '1年の電気代：<strong>約 '+yen(year)+' 円</strong>（同じ使い方を1年続けた目安）';
+ }
+ ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+ calc();
+})();
+</script>
+
+<p>電気代を抑えたい家電の買い替え候補は、Amazonでも探せます（PR）。</p>
+<p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5926952&p_id=170&pc_id=185&pl_id=4064" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Amazonで時短家電を探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5926952&p_id=170&pc_id=185&pl_id=4064" width="1" height="1" style="border:none;" loading="lazy" alt=""></p>
+<p style="text-align:center;margin:16px 0 4px;"><a href="https://af.moshimo.com/af/c/click?a_id=5925226&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E5%86%B7%E8%94%B5%E5%BA%AB%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で冷蔵庫を探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5925226&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" loading="lazy" alt=""></p>
+<div class="memo"><p class="memo-label">あわせて読みたい</p><p><a href="reizouko.html">冷蔵庫の整理術｜食品ロスを減らす収納のルールと温度管理</a><br><a href="eakon-soji.html">エアコンの掃除と電気代の関係</a></p></div>
+</div>
+</main>
+<footer class="site-foot"><div class="foot-in">
+<p class="foot-logo">時短家電<span class="accent">ナビ</span></p>
+<nav class="foot-nav"><a href="index.html#articles">記事一覧</a><a href="index.html#categories">カテゴリ</a><a href="privacy.html">プライバシーポリシー・運営者情報</a><a href="policy.html">選定基準・編集ポリシー</a></nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note">© 時短家電ラボ編集部</p>
+</div></footer>
+<script>
+(function(){var bar=document.getElementById('progress');function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;if(bar)bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
+</script>
+</body>
+</html>
